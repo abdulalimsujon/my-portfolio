@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resume of Md. Abdul Alim, Backend Developer.">
+    <meta name="theme-color" content="#151814">
+    <title>Md. Abdul Alim | Resume</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #242820;
+            --muted: #596052;
+            --line: #dce1d2;
+            --lime: #a9cc4d;
+            --lime-dark: #516c19;
+            --paper: #fff;
+            --soft: #f5f7ef;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #151814;
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10pt;
+            line-height: 1.48;
+        }
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 18px auto;
+            padding: 14mm 16mm;
+            background: var(--paper);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, .3);
+        }
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            padding-bottom: 16px;
+            border-bottom: 3px solid var(--lime);
+        }
+        h1 { margin: 0; font-size: 29pt; line-height: 1.08; letter-spacing: -.8px; }
+        .role { margin: 7px 0 0; color: var(--lime-dark); font-size: 12pt; font-weight: 700; }
+        .contact { max-width: 250px; margin: 2px 0 0; color: var(--muted); font-size: 8.5pt; text-align: right; }
+        .contact a, a { color: inherit; text-decoration: none; }
+        .github { margin-top: 4px; color: var(--lime-dark); font-weight: 700; }
+        section { margin-top: 15px; }
+        h2 {
+            margin: 0 0 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--line);
+            color: var(--lime-dark);
+            font-size: 11pt;
+            letter-spacing: .9px;
+            text-transform: uppercase;
+        }
+        p { margin: 0; }
+        .summary { color: #41463d; }
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+        .skill { color: #42483e; font-size: 9pt; }
+        .skill strong { color: var(--ink); }
+        .job, .project { padding: 8px 0; border-bottom: 1px solid #e8ebdf; }
+        .job:last-child, .project:last-child { border-bottom: 0; }
+        .job-head { display: flex; justify-content: space-between; gap: 12px; }
+        .job-title, .project-title { font-weight: 700; }
+        .date { color: var(--muted); white-space: nowrap; font-size: 9pt; }
+        .company { margin-top: 2px; color: var(--muted); }
+        .education-row { display: grid; grid-template-columns: 1.4fr .6fr; gap: 20px; }
+        .education-title { font-weight: 700; }
+        .education-detail { margin-top: 3px; color: var(--muted); }
+        .project { padding: 9px 0; }
+        .project-head { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+        .project-stack { color: var(--lime-dark); font-size: 8.5pt; font-weight: 700; text-align: right; }
+        .project p { margin-top: 4px; color: #464b42; }
+        .project ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 5px 0 0; padding-left: 16px; color: #464b42; font-size: 8.8pt; }
+        .project-links { margin-top: 5px; color: var(--lime-dark); font-size: 8.5pt; font-weight: 700; }
+        .learning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+        .learning-item { color: #464b42; font-size: 9pt; }
+        .learning-item strong { color: var(--ink); }
+        .learning-note { margin-top: 7px; color: var(--muted); font-size: 8.5pt; }
+        .page-label {
+            margin-top: 16px;
+            padding-top: 7px;
+            border-top: 1px solid var(--line);
+            color: #7a8073;
+            font-size: 8pt;
+            text-align: right;
+        }
+        @page { size: A4; margin: 0; }
+        @media print {
+            body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            .page { width: 210mm; height: 297mm; min-height: 0; margin: 0; padding: 14mm 16mm; box-shadow: none; overflow: hidden; }
+            .page + .page { break-before: page; page-break-before: always; }
+        }
+        @media screen and (max-width: 760px) {
+            .page { width: auto; min-height: 0; margin: 12px; padding: 26px 22px; }
+            .resume-header, .job-head, .project-head { display: block; }
+            .contact { margin-top: 12px; text-align: left; }
+            .date, .project-stack { display: block; margin-top: 3px; text-align: left; }
+            .skills-grid, .education-row, .learning-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <article class="page">
+            <header class="resume-header">
+                <div>
+                    <h1>Md. Abdul Alim</h1>
+                    <p class="role">Backend Developer</p>
+                </div>
+                <div class="contact">
+                    <p><a href="mailto:alimsujon12@gmail.com">alimsujon12@gmail.com</a></p>
+                    <p><a href="tel:+8801301567011">+880 1301-567011</a></p>
+                    <p>Ashulia, Dhaka, Bangladesh</p>
+                    <p class="github"><a href="https://github.com/abdulalimsujon">github.com/abdulalimsujon</a></p>
+                    <p class="github"><a href="https://bd.linkedin.com/in/md-abdul-alim-43ab02385">linkedin.com/in/md-abdul-alim-43ab02385</a></p>
+                </div>
+            </header>
+
+            <section>
+                <h2>Professional Summary</h2>
+                <p class="summary">Computer Science graduate and backend-focused developer with hands-on experience building APIs and full-stack web applications. Skilled in Node.js, TypeScript, Express.js, NestJS, MongoDB, PostgreSQL, and modern React frameworks. Interested in creating dependable services and practical, user-friendly products.</p>
+            </section>
+
+            <section>
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <p class="skill"><strong>Backend:</strong> Node.js, TypeScript, Express.js, NestJS, REST APIs, OOP</p>
+                    <p class="skill"><strong>Data &amp; messaging:</strong> MongoDB, Mongoose, PostgreSQL, Prisma, Redis, Kafka, BullMQ</p>
+                    <p class="skill"><strong>Frontend:</strong> React.js, Next.js, Redux, RTK Query, React Hook Form, Tailwind CSS, Ant Design, shadcn/ui</p>
+                    <p class="skill"><strong>Cloud &amp; containers:</strong> AWS, Docker</p>
+                    <p class="skill"><strong>Payments:</strong> Stripe, payment gateway integration</p>
+                    <p class="skill"><strong>Tools:</strong> Hostinger, Netlify, VS Code, Postman, Figma, MS Office</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Professional Experience</h2>
+                <div class="job">
+                    <div class="job-head">
+                        <p class="job-title">Backend Developer</p>
+                        <p class="date">November 2025 &mdash; Present</p>
+                    </div>
+                    <p class="company">Taghyeer Technologies</p>
+                </div>
+                <div class="job">
+                    <div class="job-head">
+                        <p class="job-title">MERN Stack Developer</p>
+                        <p class="date">5 months</p>
+                    </div>
+                    <p class="company">Softvence Agency</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Education &amp; Languages</h2>
+                <div class="education-row">
+                    <div>
+                        <p class="education-title">BSc in Computer Science &amp; Engineering</p>
+                        <p class="education-detail">Daffodil International University | CGPA: 3.52</p>
+                    </div>
+                    <div>
+                        <p class="education-title">Languages</p>
+                        <p class="education-detail">Bangla, English</p>
+                    </div>
+                </div>
+            </section>
+            <p class="page-label">Md. Abdul Alim | 1</p>
+        </article>
+
+        <article class="page">
+            <header class="resume-header">
+                <div>
+                    <h1>Projects</h1>
+                    <p class="role">Selected full-stack and backend work</p>
+                </div>
+                <div class="contact">
+                    <p><a href="mailto:alimsujon12@gmail.com">alimsujon12@gmail.com</a></p>
+                    <p><a href="https://github.com/abdulalimsujon">github.com/abdulalimsujon</a></p>
+                    <p><a href="https://bd.linkedin.com/in/md-abdul-alim-43ab02385">LinkedIn profile</a></p>
+                </div>
+            </header>
+
+            <section>
+                <div class="project">
+                    <div class="project-head">
+                        <p class="project-title">Courier Service App <span class="date">(In progress)</span></p>
+                        <p class="project-stack">Next.js, NestJS, PostgreSQL, Prisma</p>
+                    </div>
+                    <p>A role-based parcel management application for administrators, merchants, and customers.</p>
+                    <ul>
+                        <li>Token-based parcel tracking without customer login</li>
+                        <li>Merchant parcel and customer management</li>
+                        <li>Admin dashboard, real-time parcel updates, and notifications</li>
+                    </ul>
+                    <p class="project-links">
+                        <a href="https://courier-snowy.vercel.app/">Live app</a> &middot;
+                        <a href="https://github.com/abdulalimsujon/courier-client">Frontend</a> &middot;
+                        <a href="https://github.com/abdulalimsujon/courier-server">Backend</a>
+                    </p>
+                </div>
+
+                <div class="project">
+                    <div class="project-head">
+                        <p class="project-title">Supple Restaurant Management</p>
+                        <p class="project-stack">React, Express, MongoDB, Mongoose, Stripe</p>
+                    </div>
+                    <p>A restaurant platform for menu setup, QR-code ordering, and dine-in and takeaway operations.</p>
+                    <ul>
+                        <li>Role-based experiences for admins, owners, staff, and users</li>
+                        <li>Dynamic menu and layout builder with QR-code ordering</li>
+                        <li>Order management and payment integration</li>
+                    </ul>
+                    <p class="project-links">
+                        <a href="https://suplle-two.vercel.app/">Live app</a> &middot;
+                        <a href="https://github.com/abdulalimsujon/supple--fronted">Frontend</a> &middot;
+                        <a href="https://github.com/abdulalimsujon/supple-server">Backend</a>
+                    </p>
+                </div>
+
+                <div class="project">
+                    <div class="project-head">
+                        <p class="project-title">Nexus: Token Management &amp; Access Control</p>
+                        <p class="project-stack">React, Express, MongoDB, Stripe</p>
+                    </div>
+                    <p>A centralized token platform with plan and purchase management, token issuance and verification, and partner-app access control.</p>
+                    <ul>
+                        <li>User, plan, purchase, and token models with token issuance</li>
+                        <li>Token build/verification API and admin plan management</li>
+                        <li>Tampermonkey script for partner-app access control</li>
+                    </ul>
+                    <p class="project-links">
+                        <a href="https://nexus-seven-lac.vercel.app/">Live app</a> &middot;
+                        <a href="https://github.com/softvence-omega/Nexus">GitHub repository</a>
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Current Learning</h2>
+                <div class="learning-grid">
+                    <p class="learning-item"><strong>AWS:</strong> DynamoDB, Lambda, and Amazon S3</p>
+                    <p class="learning-item"><strong>Containers:</strong> Docker and Kubernetes concepts</p>
+                    <p class="learning-item"><strong>Systems:</strong> Linux and networking fundamentals</p>
+                    <p class="learning-item"><strong>Foundations:</strong> Git workflows and JavaScript Promise methods</p>
+                </div>
+                <p class="learning-note">These are current study topics, separate from professional experience.</p>
+            </section>
+            <section>
+                <h2>Certificate &amp; Recognition</h2>
+                <p class="education-title">Certificate of Recognition &mdash; Phitron, 2026</p>
+                <p class="education-detail">Recognized for an outstanding result in Data Structures and Algorithms.</p>
+            </section>
+            <p class="page-label">Md. Abdul Alim | 2</p>
+        </article>
+    </main>
+</body>
+</html>

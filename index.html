@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Md Abdul Alim, a backend developer building APIs and full-stack applications with Node.js, TypeScript, Express, NestJS, and React.">
+    <meta name="theme-color" content="#151814">
+    <title>Md Abdul Alim | Backend Developer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Manrope', sans-serif; }
+        .mono { font-family: 'DM Mono', monospace; }
+        .page-bg {
+            background:
+                radial-gradient(ellipse at 82% 8%, rgba(190, 230, 93, .10), transparent 34rem),
+                radial-gradient(ellipse at 8% 30%, rgba(113, 126, 91, .10), transparent 30rem),
+                #151814;
+        }
+        .grid-pattern {
+            background-image: linear-gradient(rgba(228, 238, 210, .035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(228, 238, 210, .035) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+        .accent-text {
+            background: linear-gradient(100deg, #d7f477, #a9d94c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass {
+            background: rgba(31, 35, 29, .82);
+            border: 1px solid rgba(203, 226, 160, .13);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, .24);
+            backdrop-filter: blur(14px);
+        }
+        .section-kicker { color: #d3f26e; }
+        .hover-lift { transition: transform .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease; }
+        .hover-lift:hover { transform: translateY(-5px); border-color: rgba(211, 242, 110, .4); box-shadow: 0 28px 76px rgba(0, 0, 0, .34); }
+        .soft-line { border-color: rgba(203, 226, 160, .13); }
+        .site-nav { background: rgba(21, 24, 20, .9) !important; }
+        .scroll-progress {
+            position: fixed;
+            inset: 0 auto auto 0;
+            z-index: 60;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, #d7f477, #9fcf45);
+            box-shadow: 0 0 14px rgba(190, 230, 93, .35);
+        }
+        .float-glow { animation: float-glow 8s ease-in-out infinite alternate; }
+        @keyframes float-glow {
+            to { transform: translate3d(-12px, -10px, 0) scale(1.12); }
+        }
+        .js-reveal-ready .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+        }
+        .js-reveal-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        .certificate-frame {
+            position: relative;
+            aspect-ratio: 1.414 / 1;
+            overflow: hidden;
+            border: 1px solid rgba(203, 226, 160, .18);
+            border-radius: 1.25rem;
+            background: #fff;
+        }
+        .certificate-frame img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 70.71%;
+            height: 141.42%;
+            max-width: none;
+            object-fit: cover;
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+
+        .text-white { color: #f3f5eb !important; }
+        .text-slate-200 { color: #e4e8d9 !important; }
+        .text-slate-300 { color: #cbd1c0 !important; }
+        .text-slate-400 { color: #a8af9b !important; }
+        .text-slate-500 { color: #858d7b !important; }
+        .text-slate-950 { color: #171a14 !important; }
+        .text-teal-100, .text-teal-200, .text-teal-300 { color: #d3f26e !important; }
+        .text-sky-100, .text-sky-200, .text-sky-300 { color: #bed88a !important; }
+        .text-violet-200 { color: #d1e69b !important; }
+        .text-indigo-100, .text-indigo-200 { color: #b9d77c !important; }
+        .text-amber-100, .text-amber-200 { color: #e1cc82 !important; }
+        .bg-teal-300 { background-color: #d3f26e !important; }
+        .bg-teal-200 { background-color: #c4e65d !important; }
+        .bg-slate-900\/35 { background-color: rgba(9, 12, 9, .28) !important; }
+        [class~="bg-white/5"] { background-color: rgba(242, 246, 232, .045) !important; }
+        [class~="bg-teal-200/5"], [class~="bg-teal-300/10"] { background-color: rgba(211, 242, 110, .09) !important; }
+        [class~="bg-sky-200/5"], [class~="bg-sky-300/10"] { background-color: rgba(190, 216, 138, .08) !important; }
+        [class~="bg-violet-300/10"] { background-color: rgba(209, 230, 155, .08) !important; }
+        [class~="bg-indigo-200/5"] { background-color: rgba(185, 215, 124, .08) !important; }
+        [class~="border-teal-200/20"], [class~="border-teal-300/30"] { border-color: rgba(211, 242, 110, .2) !important; }
+        [class~="border-sky-200/20"] { border-color: rgba(190, 216, 138, .2) !important; }
+        [class~="border-indigo-200/20"] { border-color: rgba(185, 215, 124, .2) !important; }
+        [class~="border-amber-200/20"] { border-color: rgba(225, 204, 130, .2) !important; }
+        [class~="border-slate-600/60"], [class~="border-slate-600/70"] { border-color: rgba(203, 226, 160, .2) !important; }
+        ::selection { background: rgba(211, 242, 110, .28); color: #151814; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: .01ms !important; }
+            .float-glow { animation: none; }
+            .js-reveal-ready .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body class="page-bg text-slate-200 antialiased">
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <nav class="site-nav fixed inset-x-0 top-0 z-50 border-b soft-line backdrop-blur-xl">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+            <a href="#home" class="mono text-sm font-medium tracking-wide text-white sm:text-base" aria-label="Md Abdul Alim, home">
+                abdulalim<span class="text-teal-300">.dev</span>
+            </a>
+            <div class="hidden items-center gap-8 text-sm text-slate-400 md:flex">
+                <a class="transition hover:text-teal-200" href="#about">About</a>
+                <a class="transition hover:text-teal-200" href="#experience">Experience</a>
+                <a class="transition hover:text-teal-200" href="#skills">Skills</a>
+                <a class="transition hover:text-teal-200" href="#learning">Learning</a>
+                <a class="transition hover:text-teal-200" href="#projects">Projects</a>
+                <a class="transition hover:text-teal-200" href="#recognition">Certificate</a>
+            </div>
+            <a href="#contact" class="rounded-lg border border-teal-300/30 px-4 py-2 text-sm font-semibold text-teal-100 transition hover:bg-teal-300/10">
+                Let's talk <span aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <header id="home" class="grid-pattern relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 sm:pb-28 sm:pt-44">
+            <div class="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.15fr_.85fr]">
+                <div>
+                    <p class="mono mb-6 flex items-center gap-3 text-xs uppercase tracking-[.22em] text-teal-200 sm:text-sm">
+                        <span class="h-px w-8 bg-teal-300"></span>
+                        Backend developer
+                    </p>
+                    <h1 class="max-w-3xl text-5xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+                        Md Abdul Alim<span class="accent-text">.</span>
+                    </h1>
+                    <h2 class="mt-5 text-2xl font-semibold leading-snug text-slate-300 sm:text-3xl">
+                        Building useful products with <span class="accent-text">reliable backends.</span>
+                    </h2>
+                    <p class="mt-6 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+                        Computer Science graduate and backend developer experienced in creating APIs and full-stack web applications. I work mainly with Node.js, TypeScript, Express, NestJS, and modern JavaScript frameworks.
+                    </p>
+                    <div class="mt-9 flex flex-wrap gap-3">
+                        <a href="#projects" class="rounded-xl bg-teal-300 px-6 py-3.5 font-bold text-slate-950 transition hover:bg-teal-200">
+                            Explore my work <i class="fa-solid fa-arrow-right ml-2 text-sm" aria-hidden="true"></i>
+                        </a>
+                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-600/70 px-6 py-3.5 font-semibold text-white transition hover:border-slate-400 hover:bg-white/5">
+                            <i class="fa-solid fa-file-arrow-down mr-2 text-teal-200" aria-hidden="true"></i> Download CV
+                        </a>
+                    </div>
+                    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-400">
+                        <a class="transition hover:text-white" href="https://github.com/abdulalimsujon" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github mr-2" aria-hidden="true"></i>github.com/abdulalimsujon
+                        </a>
+                        <a class="transition hover:text-white" href="https://bd.linkedin.com/in/md-abdul-alim-43ab02385" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-linkedin mr-2" aria-hidden="true"></i>LinkedIn
+                        </a>
+                        <span><i class="fa-solid fa-location-dot mr-2 text-teal-200" aria-hidden="true"></i>Ashulia, Dhaka</span>
+                    </div>
+                </div>
+
+                <div class="glass profile-card relative rounded-3xl p-6 sm:p-8">
+                    <div class="mb-7 flex items-center justify-between border-b soft-line pb-5">
+                        <div class="flex items-center gap-2" aria-hidden="true">
+                            <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-emerald-300"></span>
+                        </div>
+                        <span class="mono text-xs text-slate-500">developer-profile.ts</span>
+                    </div>
+                    <div class="mono space-y-4 text-sm leading-7 sm:text-base">
+                        <p><span class="text-slate-500">const</span> <span class="text-sky-300">developer</span> = {</p>
+                        <p class="pl-5"><span class="text-teal-200">name</span>: <span class="text-amber-200">"Md Abdul Alim"</span>,</p>
+                        <p class="pl-5"><span class="text-teal-200">focus</span>: <span class="text-amber-200">"Backend development"</span>,</p>
+                        <p class="pl-5"><span class="text-teal-200">stack</span>: [</p>
+                        <p class="pl-10 text-amber-200">"Node.js", "TypeScript",</p>
+                        <p class="pl-10 text-amber-200">"Express", "NestJS",</p>
+                        <p class="pl-10 text-amber-200">"MongoDB", "PostgreSQL"</p>
+                        <p class="pl-5">],</p>
+                        <p class="pl-5"><span class="text-teal-200">approach</span>: <span class="text-amber-200">"Learn, build, improve"</span></p>
+                        <p>};</p>
+                        <p class="pt-3 text-slate-500"><span class="text-teal-200">&gt;</span> Ready to build what matters.</p>
+                    </div>
+                    <div class="float-glow absolute -bottom-4 -right-4 -z-10 h-28 w-28 rounded-full bg-teal-400/15 blur-3xl" aria-hidden="true"></div>
+                </div>
+            </div>
+        </header>
+
+        <section id="about" class="px-5 py-20 sm:px-8 sm:py-24">
+            <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr]">
+                <div>
+                    <p class="mono section-kicker mb-4 text-xs uppercase tracking-[.2em]">01 / About</p>
+                    <h2 class="text-3xl font-bold leading-tight text-white sm:text-4xl">Thoughtful code.<br><span class="accent-text">Practical solutions.</span></h2>
+                </div>
+                <div class="max-w-3xl">
+                    <p class="text-lg leading-8 text-slate-300">
+                        I enjoy turning product ideas into dependable, easy-to-use web applications. My experience spans backend API development, database-backed features, authentication, payment integration, and the frontend work needed to bring a complete product together.
+                    </p>
+                    <p class="mt-5 leading-8 text-slate-400">
+                        I hold a BSc in Computer Science and Engineering from Daffodil International University. I value clear problem-solving, maintainable code, and learning the right tools for each project.
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-2">
+                        <span class="rounded-full border border-teal-200/20 bg-teal-200/5 px-4 py-2 text-sm text-teal-100">Backend APIs</span>
+                        <span class="rounded-full border border-sky-200/20 bg-sky-200/5 px-4 py-2 text-sm text-sky-100">Full-stack apps</span>
+                        <span class="rounded-full border border-indigo-200/20 bg-indigo-200/5 px-4 py-2 text-sm text-indigo-100">Database design</span>
+                        <span class="rounded-full border border-amber-200/20 bg-amber-200/5 px-4 py-2 text-sm text-amber-100">Payment integration</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="border-y soft-line bg-slate-900/35 px-5 py-20 sm:px-8 sm:py-24">
+            <div class="mx-auto max-w-7xl">
+                <div class="mb-12">
+                    <p class="mono section-kicker mb-4 text-xs uppercase tracking-[.2em]">02 / Experience</p>
+                    <h2 class="text-3xl font-bold text-white sm:text-4xl">Where I've worked</h2>
+                </div>
+                <div class="grid gap-5 md:grid-cols-2">
+                    <article class="glass hover-lift rounded-2xl p-7 sm:p-8">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <p class="mono text-xs uppercase tracking-wider text-teal-200">Current role</p>
+                                <h3 class="mt-3 text-xl font-bold text-white">Backend Developer</h3>
+                                <p class="mt-1 text-slate-300">Taghyeer Technologies</p>
+                            </div>
+                            <i class="fa-solid fa-code text-2xl text-teal-200" aria-hidden="true"></i>
+                        </div>
+                        <p class="mt-6 border-t soft-line pt-5 text-sm text-slate-400">November 2025 &mdash; Present</p>
+                    </article>
+                    <article class="glass hover-lift rounded-2xl p-7 sm:p-8">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <p class="mono text-xs uppercase tracking-wider text-sky-200">Professional experience</p>
+                                <h3 class="mt-3 text-xl font-bold text-white">MERN Stack Developer</h3>
+                                <p class="mt-1 text-slate-300">Softvence Agency</p>
+                            </div>
+                            <i class="fa-solid fa-layer-group text-2xl text-sky-200" aria-hidden="true"></i>
+                        </div>
+                        <p class="mt-6 border-t soft-line pt-5 text-sm text-slate-400">5 months</p>
+                    </article>
+                </div>
+                <p class="mt-5 text-sm text-slate-500">Role titles and dates are shown as listed on my CV.</p>
+            </div>
+        </section>
+
+        <section id="skills" class="px-5 py-20 sm:px-8 sm:py-24">
+            <div class="mx-auto max-w-7xl">
+                <div class="mb-12">
+                    <p class="mono section-kicker mb-4 text-xs uppercase tracking-[.2em]">03 / Toolkit</p>
+                    <h2 class="text-3xl font-bold text-white sm:text-4xl">Technologies I work with</h2>
+                </div>
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    <article class="glass hover-lift rounded-2xl p-6">
+                        <i class="fa-solid fa-server text-2xl text-teal-200" aria-hidden="true"></i>
+                        <h3 class="mt-5 font-bold text-white">Backend</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-400">Node.js, TypeScript, Express.js, NestJS, REST APIs, OOP</p>
+                    </article>
+                    <article class="glass hover-lift rounded-2xl p-6">
+                        <i class="fa-solid fa-database text-2xl text-sky-200" aria-hidden="true"></i>
+                        <h3 class="mt-5 font-bold text-white">Data &amp; integrations</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-400">MongoDB, Mongoose, PostgreSQL, Prisma, Redis, Kafka, BullMQ, Stripe</p>
+                    </article>
+                    <article class="glass hover-lift rounded-2xl p-6">
+                        <i class="fa-solid fa-display text-2xl text-indigo-200" aria-hidden="true"></i>
+                        <h3 class="mt-5 font-bold text-white">Frontend</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-400">React, Next.js, Redux, RTK Query, React Hook Form, Tailwind CSS, Ant Design, shadcn/ui</p>
+                    </article>
+                    <article class="glass hover-lift rounded-2xl p-6">
+                        <i class="fa-solid fa-screwdriver-wrench text-2xl text-amber-200" aria-hidden="true"></i>
+                        <h3 class="mt-5 font-bold text-white">Tools &amp; deployment</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-400">AWS, Docker, Hostinger, Netlify, VS Code, Postman, Figma</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="learning" class="border-y soft-line bg-slate-900/35 px-5 py-20 sm:px-8 sm:py-24">
+            <div class="mx-auto max-w-7xl">
+                <div class="mb-10 max-w-3xl">
+                    <p class="mono section-kicker mb-4 text-xs uppercase tracking-[.2em]">04 / Continuous learning</p>
+                    <h2 class="text-3xl font-bold text-white sm:text-4xl">Topics I'm exploring</h2>
+                    <p class="mt-4 leading-7 text-slate-400">I keep personal study notes to deepen my understanding of the tools and concepts I use across software development.</p>
+                </div>
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    <article class="glass hover-lift rounded-2xl p-6">
+                        <i class="fa-brands fa-aws text-2xl text-teal-200" aria-hidden="true"></i>
+                        <h3 class="mt-5 font-bold text-white">AWS cloud services</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-400">Study notes covering DynamoDB, Lambda, and Amazon S3.</p>
+                    </article>
+                    <article class="glass hover-lift rounded-2xl p-6">
+                        <i class="fa-brands fa-docker text-2xl text-sky-200" aria-hidden="true"></i>
+                        <h3 class="mt-5 font-bold text-white">Containers &amp; orchestration</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-400">Docker fundamentals and Kubernetes concepts and architecture.</p>
+                    </article>
+                    <article class="glass hover-lift rounded-2xl p-6">
+                        <i class="fa-brands fa-linux text-2xl text-indigo-200" aria-hidden="true"></i>
+                        <h3 class="mt-5 font-bold text-white">Linux &amp; networking</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-400">Linux notes, networking basics, and core infrastructure concepts.</p>
+                    </article>
+                    <article class="glass hover-lift rounded-2xl p-6">
+                        <i class="fa-solid fa-code-branch text-2xl text-amber-200" aria-hidden="true"></i>
+                        <h3 class="mt-5 font-bold text-white">Developer foundations</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-400">Git workflows and JavaScript Promise methods.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="border-y soft-line bg-slate-900/35 px-5 py-20 sm:px-8 sm:py-24">
+            <div class="mx-auto max-w-7xl">
+                <div class="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <p class="mono section-kicker mb-4 text-xs uppercase tracking-[.2em]">05 / Selected work</p>
+                        <h2 class="text-3xl font-bold text-white sm:text-4xl">Projects built around real needs</h2>
+                    </div>
+                    <a class="whitespace-nowrap text-sm font-semibold text-teal-200 transition hover:text-white" href="https://github.com/abdulalimsujon" target="_blank" rel="noopener noreferrer">
+                        More on GitHub <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="grid gap-6 lg:grid-cols-2">
+                    <article class="project-card glass hover-lift rounded-3xl p-7 sm:p-8">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-300/10 text-teal-200">
+                                <i class="fa-solid fa-truck-fast text-xl" aria-hidden="true"></i>
+                            </div>
+                            <span class="rounded-full border border-amber-200/20 bg-amber-200/5 px-3 py-1 text-xs font-semibold text-amber-100">In progress</span>
+                        </div>
+                        <p class="mono mt-6 text-xs uppercase tracking-wider text-teal-200">Next.js · NestJS · PostgreSQL</p>
+                        <h3 class="mt-3 text-2xl font-bold text-white">Courier Service App</h3>
+                        <p class="mt-4 leading-7 text-slate-400">A role-based parcel management platform for administrators, merchants, and customers.</p>
+                        <ul class="mt-5 space-y-2.5 text-sm leading-6 text-slate-300">
+                            <li><i class="fa-solid fa-check mr-2 text-teal-200" aria-hidden="true"></i>Token-based parcel tracking without requiring customer login</li>
+                            <li><i class="fa-solid fa-check mr-2 text-teal-200" aria-hidden="true"></i>Merchant parcel management and an admin dashboard</li>
+                            <li><i class="fa-solid fa-check mr-2 text-teal-200" aria-hidden="true"></i>Real-time status updates, notifications, and editable profiles</li>
+                        </ul>
+                        <div class="mt-7 flex flex-wrap gap-3 border-t soft-line pt-5">
+                            <a class="text-sm font-semibold text-white transition hover:text-teal-200" href="https://courier-snowy.vercel.app/" target="_blank" rel="noopener noreferrer">Live app <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs" aria-hidden="true"></i></a>
+                            <a class="text-sm font-semibold text-white transition hover:text-teal-200" href="https://github.com/abdulalimsujon/courier-client" target="_blank" rel="noopener noreferrer">Frontend <i class="fa-brands fa-github ml-1" aria-hidden="true"></i></a>
+                            <a class="text-sm font-semibold text-white transition hover:text-teal-200" href="https://github.com/abdulalimsujon/courier-server" target="_blank" rel="noopener noreferrer">Backend <i class="fa-brands fa-github ml-1" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass hover-lift rounded-3xl p-7 sm:p-8">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-300/10 text-violet-200">
+                            <i class="fa-solid fa-utensils text-xl" aria-hidden="true"></i>
+                        </div>
+                        <p class="mono mt-6 text-xs uppercase tracking-wider text-violet-200">React · Express · MongoDB</p>
+                        <h3 class="mt-3 text-2xl font-bold text-white">Supple Restaurant Management</h3>
+                        <p class="mt-4 leading-7 text-slate-400">A restaurant platform connecting menu setup, QR-code ordering, and day-to-day order management.</p>
+                        <ul class="mt-5 space-y-2.5 text-sm leading-6 text-slate-300">
+                            <li><i class="fa-solid fa-check mr-2 text-violet-200" aria-hidden="true"></i>Role-based experiences for admins, owners, staff, and users</li>
+                            <li><i class="fa-solid fa-check mr-2 text-violet-200" aria-hidden="true"></i>Dynamic menu and layout builder with QR-code ordering</li>
+                            <li><i class="fa-solid fa-check mr-2 text-violet-200" aria-hidden="true"></i>Dine-in and takeaway order management with Stripe integration</li>
+                        </ul>
+                        <div class="mt-7 flex flex-wrap gap-3 border-t soft-line pt-5">
+                            <a class="text-sm font-semibold text-white transition hover:text-violet-200" href="https://suplle-two.vercel.app/" target="_blank" rel="noopener noreferrer">Live app <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs" aria-hidden="true"></i></a>
+                            <a class="text-sm font-semibold text-white transition hover:text-violet-200" href="https://github.com/abdulalimsujon/supple--fronted" target="_blank" rel="noopener noreferrer">Frontend <i class="fa-brands fa-github ml-1" aria-hidden="true"></i></a>
+                            <a class="text-sm font-semibold text-white transition hover:text-violet-200" href="https://github.com/abdulalimsujon/supple-server" target="_blank" rel="noopener noreferrer">Backend <i class="fa-brands fa-github ml-1" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass hover-lift rounded-3xl p-7 sm:p-8 lg:col-span-2">
+                        <div class="grid gap-7 md:grid-cols-[1fr_auto] md:items-start">
+                            <div>
+                                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-300/10 text-sky-200">
+                                    <i class="fa-solid fa-key text-xl" aria-hidden="true"></i>
+                                </div>
+                                <p class="mono mt-6 text-xs uppercase tracking-wider text-sky-200">React · Express · MongoDB · Stripe</p>
+                                <h3 class="mt-3 text-2xl font-bold text-white">Nexus: Token Management &amp; Access Control</h3>
+                                <p class="mt-4 max-w-3xl leading-7 text-slate-400">A centralized token platform with plan and purchase management, token issuance and verification, and partner-app access control.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-3 md:flex-col">
+                                <a class="rounded-lg border border-slate-600/70 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-sky-200/50 hover:text-sky-100" href="https://nexus-seven-lac.vercel.app/" target="_blank" rel="noopener noreferrer">Live app <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs" aria-hidden="true"></i></a>
+                                <a class="rounded-lg border border-slate-600/70 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-sky-200/50 hover:text-sky-100" href="https://github.com/softvence-omega/Nexus" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-brands fa-github ml-1" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <div class="mt-7 flex flex-wrap gap-2 border-t soft-line pt-5 text-xs text-slate-300">
+                            <span class="rounded-md bg-white/5 px-3 py-2">User, plan, purchase &amp; token models</span>
+                            <span class="rounded-md bg-white/5 px-3 py-2">Token issuance and verification APIs</span>
+                            <span class="rounded-md bg-white/5 px-3 py-2">Admin panel</span>
+                            <span class="rounded-md bg-white/5 px-3 py-2">Tampermonkey access-control script</span>
+                        </div>
+                    </article>
+                </div>
+                <p class="mt-6 text-sm text-slate-500">Project details and links are based on the projects listed in my CV.</p>
+            </div>
+        </section>
+
+        <section class="px-5 py-20 sm:px-8 sm:py-24">
+            <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
+                <article class="glass rounded-2xl p-7 sm:p-8">
+                    <p class="mono section-kicker mb-4 text-xs uppercase tracking-[.2em]">Education</p>
+                    <div class="flex items-start gap-4">
+                        <i class="fa-solid fa-graduation-cap mt-1 text-2xl text-teal-200" aria-hidden="true"></i>
+                        <div>
+                            <h2 class="text-xl font-bold text-white">BSc in Computer Science &amp; Engineering</h2>
+                            <p class="mt-2 text-slate-300">Daffodil International University</p>
+                            <p class="mt-2 text-sm text-slate-400">CGPA: 3.52</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="glass rounded-2xl p-7 sm:p-8">
+                    <p class="mono section-kicker mb-4 text-xs uppercase tracking-[.2em]">Languages</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="rounded-xl border border-slate-600/60 px-4 py-3 text-slate-200"><i class="fa-solid fa-language mr-2 text-teal-200" aria-hidden="true"></i>Bangla</span>
+                        <span class="rounded-xl border border-slate-600/60 px-4 py-3 text-slate-200"><i class="fa-solid fa-language mr-2 text-teal-200" aria-hidden="true"></i>English</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="recognition" class="border-y soft-line bg-slate-900/35 px-5 py-20 sm:px-8 sm:py-24">
+            <div class="mx-auto max-w-7xl">
+                <div class="mb-10">
+                    <p class="mono section-kicker mb-4 text-xs uppercase tracking-[.2em]">06 / Recognition</p>
+                    <h2 class="text-3xl font-bold text-white sm:text-4xl">Certificate</h2>
+                </div>
+                <div class="grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr]">
+                    <div class="certificate-frame">
+                        <img src="assets/phitron-certificate.png" alt="Phitron Certificate of Recognition awarded to Md Abdul Alim in 2026 for an outstanding result in Data Structures and Algorithms" loading="lazy" decoding="async">
+                    </div>
+                    <article class="glass rounded-2xl p-7 sm:p-8">
+                        <p class="mono text-xs uppercase tracking-[.18em] text-teal-200">Phitron · 2026</p>
+                        <h3 class="mt-4 text-2xl font-bold text-white">Certificate of Recognition</h3>
+                        <p class="mt-4 leading-7 text-slate-300">Awarded to Md Abdul Alim in recognition of an outstanding result in Data Structures and Algorithms.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="px-5 pb-20 sm:px-8 sm:pb-24">
+            <div class="glass relative mx-auto max-w-5xl overflow-hidden rounded-3xl px-6 py-12 text-center sm:px-12 sm:py-16">
+                <div class="float-glow absolute -right-16 -top-20 h-56 w-56 rounded-full bg-teal-300/10 blur-3xl" aria-hidden="true"></div>
+                <div class="relative">
+                    <p class="mono section-kicker mb-4 text-xs uppercase tracking-[.2em]">07 / Contact</p>
+                    <h2 class="text-3xl font-extrabold text-white sm:text-4xl">Have a project in mind?</h2>
+                    <p class="mx-auto mt-4 max-w-2xl leading-7 text-slate-400">I'd be glad to hear about your team, product, or next opportunity. Get in touch and let's start a conversation.</p>
+                    <a href="mailto:alimsujon12@gmail.com" class="mt-8 inline-flex items-center rounded-xl bg-teal-300 px-6 py-3.5 font-bold text-slate-950 transition hover:bg-teal-200">
+                        <i class="fa-solid fa-envelope mr-2" aria-hidden="true"></i> alimsujon12@gmail.com
+                    </a>
+                    <div class="mt-7 flex flex-wrap justify-center gap-x-7 gap-y-3 text-sm text-slate-400">
+                        <a class="transition hover:text-white" href="tel:+8801301567011"><i class="fa-solid fa-phone mr-2 text-teal-200" aria-hidden="true"></i>+880 1301-567011</a>
+                        <a class="transition hover:text-white" href="https://github.com/abdulalimsujon" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github mr-2 text-teal-200" aria-hidden="true"></i>GitHub</a>
+                        <a class="transition hover:text-white" href="https://bd.linkedin.com/in/md-abdul-alim-43ab02385" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin mr-2 text-teal-200" aria-hidden="true"></i>LinkedIn</a>
+                        <span><i class="fa-solid fa-location-dot mr-2 text-teal-200" aria-hidden="true"></i>Ashulia, Dhaka</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t soft-line px-5 py-6 sm:px-8">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
+            <p class="mono">Md Abdul Alim <span class="text-teal-200">&middot;</span> Backend Developer</p>
+            <p>&copy; 2026 Md Abdul Alim. Built with care.</p>
+        </div>
+    </footer>
+    <script>
+        const progressBar = document.getElementById('scroll-progress');
+        let progressUpdatePending = false;
+
+        function updateScrollProgress() {
+            const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+            progressBar.style.width = `${Math.min(progress, 100)}%`;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (progressUpdatePending) return;
+            progressUpdatePending = true;
+            window.requestAnimationFrame(() => {
+                updateScrollProgress();
+                progressUpdatePending = false;
+            });
+        }, { passive: true });
+        window.addEventListener('resize', updateScrollProgress);
+        updateScrollProgress();
+
+        document.documentElement.classList.add('js-reveal-ready');
+        const revealItems = document.querySelectorAll('main > header > div > *, main > section');
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealItems.forEach((item) => {
+                item.classList.add('reveal');
+                revealObserver.observe(item);
+            });
+        } else {
+            revealItems.forEach((item) => item.classList.add('is-visible'));
+        }
+    </script>
+</body>
+</html>
